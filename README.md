@@ -71,6 +71,42 @@ The skill reads parameters from your message (target repo, language `zh`/`en`, o
 | 4 Knowledge cards | `_module.yaml` + 5 cards per module; commands taken only from real repo files |
 | 5 Verify & wrap up | Double verification (below), index page, generation report |
 
+## Example
+
+A complete session on any repository of yours:
+
+```bash
+# 1. Install once (on this machine or any other)
+npx open-repo-wiki-skill
+```
+
+```text
+# 2. Open your project with an agent that supports SKILL.md, and say:
+> Use the open-repo-wiki skill to generate a wiki for this repository, in English.
+```
+
+The agent then walks through the pipeline interactively:
+
+```text
+Agent: Scanned 1,284 tracked files (Python 74% / Go 22%). Reconnaissance done —
+       here is the proposed catalog (12 pages). Confirm to start writing?
+You:   Confirmed.
+Agent: Writing content pages... done. Verification: 236 citations, 0 broken;
+       87 symbols, 0 hallucinated. Wiki is ready.
+```
+
+Result in your repo:
+
+```text
+<your-repo>/.openrepowiki/
+├── en/content/project-overview.md        # plus one page per catalog entry
+├── en/content/core-architecture.md
+├── en/meta/catalog-plan.json
+└── knowledge/en/<module>/...             # 5 knowledge cards per module
+```
+
+Browse the pages directly, or `git add .openrepowiki && git commit` to share the wiki with your team. To refresh pages after refactoring, ask the agent to rewrite the affected pages (local-rewrite mode).
+
 ## Tool scripts (stdlib only)
 
 | Script | Purpose |
