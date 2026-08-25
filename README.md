@@ -32,7 +32,21 @@ Deep repository documentation — layered architecture views, module-level detai
 
 ## Installation
 
-Clone this repository into the skills directory your agent discovers, e.g.:
+**Option A — npx installer (recommended)**
+
+```bash
+npx open-repo-wiki-skill
+```
+
+The installer auto-detects your agent's skills directory (e.g. `~/.qoder/skills`, `~/.claude/skills`) and copies the skill there. Useful flags:
+
+```bash
+npx open-repo-wiki-skill --list           # show known skills locations
+npx open-repo-wiki-skill --target <dir>   # install into a custom directory
+npx open-repo-wiki-skill --uninstall      # remove the skill
+```
+
+**Option B — git clone**
 
 ```bash
 git clone https://github.com/niceforbear/open-repo-wiki-skill.git <your-agent-skills-dir>/open-repo-wiki

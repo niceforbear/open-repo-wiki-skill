@@ -1,0 +1,39 @@
+{
+  "name": "open-repo-wiki-skill",
+  "version": "1.0.0",
+  "description": "Installer + payload for the open-repo-wiki Agent Skill: deep, structured wiki documentation for any Git repository, with line-number-level source citations and hallucination checks.",
+  "keywords": [
+    "agent-skill",
+    "skill",
+    "repository-wiki",
+    "documentation",
+    "code-analysis",
+    "llm"
+  ],
+  "license": "MIT",
+  "author": "niceforbear",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/niceforbear/open-repo-wiki-skill.git"
+  },
+  "homepage": "https://github.com/niceforbear/open-repo-wiki-skill",
+  "bugs": {
+    "url": "https://github.com/niceforbear/open-repo-wiki-skill/issues"
+  },
+  "bin": {
+    "open-repo-wiki-skill": "bin/install.js"
+  },
+  "files": [
+    "bin",
+    "SKILL.md",
+    "best-practices.md",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "references",
+    "scripts"
+  ],
+  "engines": {
+    "node": ">=16.7"
+  }
+}

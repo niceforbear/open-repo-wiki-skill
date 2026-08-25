@@ -32,7 +32,21 @@
 
 ## 安装
 
-把本仓库克隆到你的 agent 的 skills 目录，例如：
+**方式 A — npx 安装器（推荐）**
+
+```bash
+npx open-repo-wiki-skill
+```
+
+安装器会自动探测你机器上的 agent skills 目录（如 `~/.qoder/skills`、`~/.claude/skills`）并把 skill 复制进去。常用参数：
+
+```bash
+npx open-repo-wiki-skill --list           # 列出已知 skills 目录
+npx open-repo-wiki-skill --target <目录>   # 安装到自定义目录
+npx open-repo-wiki-skill --uninstall      # 卸载
+```
+
+**方式 B — git clone**
 
 ```bash
 git clone https://github.com/niceforbear/open-repo-wiki-skill.git <你的-agent-skills-目录>/open-repo-wiki
