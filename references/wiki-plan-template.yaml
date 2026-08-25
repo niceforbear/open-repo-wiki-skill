@@ -1,0 +1,42 @@
+# wiki_plan.yaml 模板（与官方 /knowledge-plan 格式兼容）
+# 生成后放入 <out>/wiki_plan.yaml；如需回灌官方 IDE，拷贝到 <repo>/.qoder/repowiki/wiki_plan.yaml。
+version: 1
+
+repowiki:
+  template: architecture        # architecture=综合技术分析；product_requirement=产品需求视角
+  notes:                        # 系统级不变量：每条一个独立事实，注明来源，写作时贯穿相关页面
+    - text: "<仓库组成说明：本仓库由哪几部分组成，各自定位>"
+      author: "open-repo-wiki"
+    - text: "<核心依赖方向/分层约束：如 service→manager→meta→…，及有意为之的反向边>"
+      author: "open-repo-wiki"
+    - text: "<核心状态机/生命周期：如 XX 状态流转 writing→serving→deleting>"
+      author: "open-repo-wiki"
+    - text: "<系统级业务约束：如复用范围、隔离边界（见某文档）>"
+      author: "open-repo-wiki"
+    - text: "一切描述以代码与 docs/ 文档为准，行号引用必须真实，禁止编造 API、参数与行为。"
+      author: "open-repo-wiki"
+  documents:                    # 页面白名单：提供时严格按此列表生成
+    - title: "项目概述"
+      goal: "<该页写作意图>"
+    - title: "核心模块详解"
+      goal: "综述核心模块划分与协作关系，导航各子章节。"
+    - title: "<子页名>"
+      parent: "核心模块详解"     # 可选，父页标题
+      goal: "<该页写作意图：组件、流程、边界条件>"
+      hints: ""                 # 可选，额外写作提示
+
+knowledgecard:
+  notes:
+    - text: "<模块划分策略：按源码目录分解为哪些模块/子模块>"
+      author: "open-repo-wiki"
+    - text: "depends_on 必须反映真实构建依赖方向；卡片内容简洁、信息密度高，命令必须可在仓库中实际执行。"
+      author: "open-repo-wiki"
+
+scope:
+  include: []                   # 白名单（.gitignore 语法）；为空表示全部
+  exclude:                      # 黑名单：第三方、生成产物、缓存
+    - "3rdparty/**"
+    - "bazel-*"
+    - ".git/**"
+    - "**/__pycache__/**"
+    - "**/node_modules/**"
