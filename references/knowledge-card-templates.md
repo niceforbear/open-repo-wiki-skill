@@ -1,6 +1,6 @@
 # 知识卡模板（_module.yaml + 5 卡）
 
-知识卡按源码目录划分模块，放在 `<out>/knowledge/<lang>/<模块>/`。格式与官方 Knowledge Cards 一致：一个 `_module.yaml` 加五张**单行高密度** Markdown 卡。
+知识卡按源码目录划分模块，放在 `<out>/knowledge/<lang>/<模块>/`。每个模块一个 `_module.yaml` 加五张**单行高密度** Markdown 卡。
 
 ## _module.yaml
 

@@ -2,11 +2,11 @@
 
 [English](./README.md) · [中文](./README.zh-CN.md)
 
-An open-source Agent Skill that generates **deep, structured wiki documentation** for any Git repository — project overview, catalog plan (spec), content pages with **line-number-level source citations**, and per-module knowledge cards. The output layout mirrors the style of IDE-generated repo wikis, but everything is transparent, auditable, and runs in any agent environment that supports `SKILL.md`.
+An open-source Agent Skill that generates **deep, structured wiki documentation** for any Git repository — project overview, catalog plan (spec), content pages with **line-number-level source citations**, and per-module knowledge cards. Everything is transparent, auditable, and runs in any agent environment that supports `SKILL.md`.
 
 ## Why this exists
 
-IDE-generated repo wikis are impressive — layered architecture views, module-level detail, line-number citations, state-machine diagrams — but they are closed services. This skill turns *why that output is deep* into a reproducible, model-agnostic engineering pipeline:
+Deep repository documentation — layered architecture views, module-level detail, line-number citations, state-machine diagrams — usually takes days of manual reading to write, and LLMs asked to "just document this repo" tend to produce shallow or hallucinated output. This skill turns *what makes repository documentation deep* into a reproducible, model-agnostic engineering pipeline:
 
 - **Plan before writing** — a catalog plan acts as a spec and requires user confirmation before batch writing starts.
 - **Zero-hallucination discipline** — every citation `file://path#Lx-Ly` must come from actually-read code; every symbol written into prose, tables, or diagrams must be verified to exist in the repository.
@@ -32,10 +32,10 @@ IDE-generated repo wikis are impressive — layered architecture views, module-l
 
 ## Installation
 
-Clone this repository into your agent's skills location, e.g.:
+Clone this repository into the skills directory your agent discovers, e.g.:
 
 ```bash
-git clone https://github.com/niceforbear/open-repo-wiki-skill.git ~/.qoder/skills/open-repo-wiki
+git clone https://github.com/niceforbear/open-repo-wiki-skill.git <your-agent-skills-dir>/open-repo-wiki
 ```
 
 Any agent runtime that honors `SKILL.md` can then pick it up. Requirements: Python 3.8+ (stdlib only) and `git`; `rg` (ripgrep) is recommended for the symbol checker.
@@ -64,7 +64,7 @@ The skill reads parameters from your message (target repo, language `zh`/`en`, o
 | `scan_scope.py` | Scope scan: file counts, language mix, suggested excludes |
 | `verify_citations.py` | Validates every `#Lx-Ly` citation against the real repo (0 broken = done) |
 | `verify_symbols.py` | Extracts identifiers from prose/tables/mermaid diagrams and checks they exist in the codebase — catches hallucinated class/method names, the hardest-to-spot failure mode of LLM-written docs |
-| `compare_official.py` | Structural comparison between two wiki outputs (coverage, section coverage, citation density) |
+| `compare_wikis.py` | Structural comparison between two wiki outputs (coverage, section coverage, citation density) |
 
 ## Writing contract highlights
 
@@ -78,7 +78,7 @@ The skill reads parameters from your message (target repo, language `zh`/`en`, o
 
 - Writing quality depends on the executing agent model and its context budget.
 - No automatic change detection: point out changed areas and use the skill's local-rewrite mode to refresh affected pages.
-- IDE-internal metadata indexes are not reproduced; `progress.json` + index page replace them.
+- No proprietary metadata files are required: `progress.json` + the generated index page provide navigation.
 
 ## License
 

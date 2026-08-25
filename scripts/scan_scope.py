@@ -40,7 +40,7 @@ DOC_NAMES = {"README.md", "README.rst", "README", "README_zh.md", "AGENTS.md",
 DEFAULT_EXCLUDES = [
     ".git/*", "bazel-*", "3rdparty/*", "third_party/*", "vendor/*",
     "node_modules/*", "**/__pycache__/*", "*.egg-info/*", ".openrepowiki/*",
-    ".qoder/*", "dist/*", "build/*",
+    "dist/*", "build/*",
 ]
 NOISE_DIRS = {"node_modules", "__pycache__", ".git", "bazel-bin", "bazel-out",
               "bazel-testlogs", ".openrepowiki", ".qoder"}

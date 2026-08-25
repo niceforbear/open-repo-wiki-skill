@@ -1,6 +1,6 @@
 # catalog-plan.json 字段契约与规划准则
 
-`catalog-plan.json` 是 Wiki 写作的 Spec，格式与官方 `meta/catalog-plan.json` 一致。
+`catalog-plan.json` 是 Wiki 写作的 Spec。
 
 ## Schema
 

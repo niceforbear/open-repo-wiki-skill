@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """verify_symbols.py — 符号真实性校验（防幻觉）
 
-背景：深度对比发现，RepoWiki 类产出的 mermaid classDiagram/序列图中常出现
+背景：深度对比发现，LLM 生成的 Wiki 产出的 mermaid classDiagram/序列图中常出现
 "凭语义推测命名"的方法名（源码中根本不存在），这是比行号失效更隐蔽的幻觉。
 本脚本提取内容页中反引号包裹的代码标识符与 mermaid 图中的类名/方法名，
 逐一在目标仓库中以**定义形态**验证存在性（Python `def 名(`/`class 名`、
@@ -105,7 +105,7 @@ def symbol_exists(repo, token, searcher):
 
 def build_searcher(repo):
     if shutil.which("rg"):
-        return ["rg", "--no-messages", "--hidden", "-g", "!.git", "-g", "!.qoder",
+        return ["rg", "--no-messages", "--hidden", "-g", "!.git", "-g", "!.openrepowiki",
                 "-g", "!*.lock", "-g", "**/*.py", "-g", "**/*.rs", "-g", "**/*.cu",
                 "-g", "**/*.cuh", "-g", "**/*.cpp", "-g", "**/*.h", "-g", "**/*.js",
                 "-g", "**/*.ts", "-g", "**/*.go", "-g", "**/*.java"]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""compare_official.py — 两份 Wiki 产出的结构化对比（覆盖度、章节覆盖率、引用密度）。
+"""compare_wikis.py — 两份 Wiki 产出的结构化对比（覆盖度、章节覆盖率、引用密度）。
 
 对比维度：
 1. 覆盖度：页面标题集合的交集/差集（基线 B 为基准）
@@ -8,9 +8,9 @@
 4. 篇幅分布：每页行数
 
 用法:
-  python3 compare_official.py <ours_root> <official_root> [--lang zh] [--report OUT.md]
+  python3 compare_wikis.py <ours_root> <baseline_root> [--lang zh] [--report OUT.md]
 
-ours_root 形如 <repo>/.openrepowiki，official_root 形如 <repo>/.qoder/repowiki。
+ours_root 形如 <repo>/.openrepowiki，baseline_root 为另一份 Wiki 产出根目录（形如 <repo>/.openrepowiki）。
 纯标准库，Python >= 3.8。
 """
 import argparse
@@ -68,45 +68,45 @@ def summarize(pages):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ours_root")
-    ap.add_argument("official_root")
+    ap.add_argument("baseline_root")
     ap.add_argument("--lang", default="zh")
     ap.add_argument("--report", default=None)
     args = ap.parse_args()
 
     ours = collect(args.ours_root, args.lang)
-    official = collect(args.official_root, args.lang)
-    if not official:
-        print(f"基线 content 目录不存在: {args.official_root}/{args.lang}/content")
+    baseline = collect(args.baseline_root, args.lang)
+    if not baseline:
+        print(f"基线 content 目录不存在: {args.baseline_root}/{args.lang}/content")
         return 2
 
     ours_stats, ours_sum = summarize(ours)
-    off_stats, off_sum = summarize(official)
+    base_stats, base_sum = summarize(baseline)
 
-    off_titles, ours_titles = set(official), set(ours)
-    inter = off_titles & ours_titles
-    coverage = round(100 * len(inter) / max(len(off_titles), 1), 1)
+    base_titles, ours_titles = set(baseline), set(ours)
+    inter = base_titles & ours_titles
+    coverage = round(100 * len(inter) / max(len(base_titles), 1), 1)
 
     # 每页结构得分（5 项各 20 分）
     def score(s):
         return 20 * sum([s["cite_header"], s["toc"], s["section_source"],
                          s["mermaid"], s["conclusion"]])
     ours_scores = {t: score(s) for t, s in ours_stats.items()}
-    off_scores = {t: score(s) for t, s in off_stats.items()}
+    base_scores = {t: score(s) for t, s in base_stats.items()}
 
     md = []
     md.append("# Wiki 产出对比报告\n")
     md.append(f"- 本方产出(A): `{args.ours_root}`（{len(ours)} 页）")
-    md.append(f"- 基线产出(B): `{args.official_root}`（{len(official)} 页）\n")
+    md.append(f"- 基线产出(B): `{args.baseline_root}`（{len(baseline)} 页）\n")
 
     md.append("## 1. 覆盖度（以基线页面为基准）\n")
-    md.append(f"- 标题完全一致页面: **{coverage}%**（{len(inter)}/{len(off_titles)}）")
+    md.append(f"- 标题完全一致页面: **{coverage}%**（{len(inter)}/{len(base_titles)}）")
     if inter:
         md.append(f"- 已覆盖: {', '.join(sorted(inter))}")
-    missing = sorted(off_titles - ours_titles)
+    missing = sorted(base_titles - ours_titles)
     md.append(f"- 缺失页面: {len(missing)} 个")
     if missing:
         md.append(f"  - {', '.join(missing)}")
-    extra = sorted(ours_titles - off_titles)
+    extra = sorted(ours_titles - base_titles)
     if extra:
         md.append(f"- 基线没有但我们写了的页面: {', '.join(extra)}\n")
 
@@ -117,14 +117,14 @@ def main():
                        ("pct_cite_header", "cite 头覆盖率%"), ("pct_toc", "目录覆盖率%"),
                        ("pct_section_source", "章节来源覆盖率%"), ("pct_mermaid", "mermaid 覆盖率%"),
                        ("pct_conclusion", "结论覆盖率%"), ("avg_line_cites", "平均行号引用数/页")]:
-        md.append(f"| {label} | {ours_sum[key]} | {off_sum[key]} |")
+        md.append(f"| {label} | {ours_sum[key]} | {base_sum[key]} |")
 
     md.append("\n## 3. 逐页结构得分（满分 100）\n")
     md.append("| 页面 | A 得分 | B 对应页得分 | A 行数 | B 行数 | A 行号引用 | B 行号引用 |")
     md.append("|---|---|---|---|---|---|---|")
     for t in sorted(ours_titles):
-        os_, fs = ours_scores[t], off_scores.get(t)
-        o, f = ours_stats[t], off_stats.get(t)
+        os_, fs = ours_scores[t], base_scores.get(t)
+        o, f = ours_stats[t], base_stats.get(t)
         md.append(f"| {t} | {os_} | {fs if fs is not None else '-'} | "
                   f"{o['lines']} | {f['lines'] if f else '-'} | "
                   f"{o['line_cites']} | {f['line_cites'] if f else '-'} |")

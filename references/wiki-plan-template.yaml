@@ -1,5 +1,5 @@
-# wiki_plan.yaml 模板（与官方 /knowledge-plan 格式兼容）
-# 生成后放入 <out>/wiki_plan.yaml；如需回灌官方 IDE，拷贝到 <repo>/.qoder/repowiki/wiki_plan.yaml。
+# wiki_plan.yaml 模板：规划配置（系统级不变量 notes + 页面白名单）
+# 生成后放入 <out>/wiki_plan.yaml。
 version: 1
 
 repowiki:

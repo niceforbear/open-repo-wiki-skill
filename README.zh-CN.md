@@ -2,11 +2,11 @@
 
 [English](./README.md) · [中文](./README.zh-CN.md)
 
-一个开源的 Agent Skill：为任意 Git 仓库生成**深度结构化 Wiki 文档**——项目概览、目录规划（Spec）、带**行号级源码引用**的内容页、模块知识卡。产出形态对齐 IDE 生成的 RepoWiki 风格，但全程透明、可审计，可在任意支持 `SKILL.md` 的 agent 环境中运行。
+一个开源的 Agent Skill：为任意 Git 仓库生成**深度结构化 Wiki 文档**——项目概览、目录规划（Spec）、带**行号级源码引用**的内容页、模块知识卡。全程透明、可审计，可在任意支持 `SKILL.md` 的 agent 环境中运行。
 
 ## 为什么做这个
 
-IDE 生成的 RepoWiki 质量很高——架构分层、模块细节、行号引用、状态机图一应俱全——但它是封闭服务。本 Skill 把「为什么深」拆解为可复现、与模型无关的工程流程：
+深度的仓库文档——架构分层、模块细节、行号引用、状态机图——手写通常需要数天的阅读与整理；而直接让 LLM「给这个仓库写文档」往往得到浅薄或幻觉内容。本 Skill 把「深度文档为什么深」拆解为可复现、与模型无关的工程流程：
 
 - **先规划后写作**：`catalog-plan.json` 是写作契约（Spec），批量写作前必须经用户确认。
 - **零幻觉纪律**：所有行号引用 `file://相对路径#Lx-Ly` 必须来自真实读取过的代码；写入正文、表格、图中的每个类名/方法名必须验证在仓库中存在。
@@ -35,7 +35,7 @@ IDE 生成的 RepoWiki 质量很高——架构分层、模块细节、行号引
 把本仓库克隆到你的 agent 的 skills 目录，例如：
 
 ```bash
-git clone https://github.com/niceforbear/open-repo-wiki-skill.git ~/.qoder/skills/open-repo-wiki
+git clone https://github.com/niceforbear/open-repo-wiki-skill.git <你的-agent-skills-目录>/open-repo-wiki
 ```
 
 任何识别 `SKILL.md` 的 agent 运行时均可加载。依赖仅 Python 3.8+（标准库）与 `git`；符号校验脚本推荐安装 `rg`（ripgrep）。
@@ -64,7 +64,7 @@ Skill 从你的消息中提取参数（目标仓库、语言 `zh`/`en`、产出�
 | `scan_scope.py` | 范围扫描：文件数、语言分布、建议排除项 |
 | `verify_citations.py` | 逐条验证 `#Lx-Ly` 引用的真实性（0 失效才算完成） |
 | `verify_symbols.py` | 提取正文/表格/mermaid 图中的标识符并在仓库代码中验证存在性——专抓 LLM 写作最隐蔽的失败模式：幻觉类名/方法名 |
-| `compare_official.py` | 两份 Wiki 产出的结构化对比（覆盖度、章节覆盖率、引用密度） |
+| `compare_wikis.py` | 两份 Wiki 产出的结构化对比（覆盖度、章节覆盖率、引用密度） |
 
 ## 写作契约要点
 
@@ -78,7 +78,7 @@ Skill 从你的消息中提取参数（目标仓库、语言 `zh`/`en`、产出�
 
 - 写作质量取决于执行的 agent 模型与上下文预算。
 - 不做自动变更检测：指出变更范围后用「局部干预」模式重写受影响页。
-- 不复刻 IDE 内部元数据索引；以 `progress.json` + 索引页替代。
+- 不依赖任何专有元数据文件：导航索引由 `progress.json` + 产出内索引页提供。
 
 ## License
 

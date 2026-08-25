@@ -1,11 +1,11 @@
 ---
 name: open-repo-wiki
-description: Generate deep, structured repository wiki documentation (Qoder RepoWiki-style). Use when the user asks to create/generate/update a repo wiki, organize repository documentation, or produce architecture docs for a codebase. Produces an overview, a catalog plan (spec), source-cited content pages, and per-module knowledge cards under .openrepowiki/.
+description: Generate deep, structured repository wiki documentation. Use when the user asks to create/generate/update a repo wiki, organize repository documentation, or produce architecture docs for a codebase. Produces an overview, a catalog plan (spec), source-cited content pages, and per-module knowledge cards under .openrepowiki/.
 ---
 
 # Open Repo Wiki
 
-为一个代码仓库生成深度结构化 Wiki 文档，产出形态对齐 Qoder 官方 RepoWiki（overview + catalog-plan + 带行号级源码引用的内容页 + 模块知识卡），但完全开源、可在任意支持 SKILL.md 的 agent 环境中运行。
+为一个代码仓库生成深度结构化 Wiki 文档：overview + catalog-plan（Spec）+ 带行号级源码引用的内容页 + 模块知识卡。完全开源、透明可审计，可在任意支持 SKILL.md 的 agent 环境中运行。
 
 ## 核心原则（必须遵守）
 
@@ -25,11 +25,11 @@ description: Generate deep, structured repository wiki documentation (Qoder Repo
 | scope include/exclude | 空 | 用户指定的文件白/黑名单（.gitignore 语法） |
 | depth | `deep` | `deep`=完整流水线；`pages-only`=仅内容页跳过知识卡 |
 
-## 产出目录布局（镜像官方 `.qoder/repowiki`）
+## 产出目录布局
 
 ```
 <out>/
-├── wiki_plan.yaml                 # 干预配置（与官方 /knowledge-plan 格式兼容，可回灌官方 IDE）
+├── wiki_plan.yaml                 # 干预配置（不变量 notes + 页面白名单）
 ├── progress.json                  # 写作检查点：{completed:[], pending:[], failed:[]}
 ├── generation-report.md           # 收尾报告
 └── <lang>/
@@ -117,7 +117,7 @@ python3 <skill_dir>/scripts/scan_scope.py <repo> [--include PATTERN]... [--exclu
    - 深度页 250-400 行；引用 `wiki_plan.yaml` notes 中与本页相关的不变量。
 4. 写入 `<out>/<lang>/content/<层级路径>/<页面名>.md`，更新 `progress.json`。
 
-**局部干预**（对标官方 /knowledge 的 Modify/Supplement/Rewrite）：用户说「重写/补充/修改某页」时，只重走该页的写作流程（可带用户给出的新提示与补充材料），更新 `progress.json` 与该页内容，不动其它页。
+**局部干预**：用户说「重写/补充/修改某页」时，只重走该页的写作流程（可带用户给出的新提示与补充材料），更新 `progress.json` 与该页内容，不动其它页。
 
 ## Phase 4 — 知识卡（可选，`depth=pages-only` 时跳过）
 
@@ -139,20 +139,8 @@ python3 <skill_dir>/scripts/scan_scope.py <repo> [--include PATTERN]... [--exclu
 
 ---
 
-## 与官方 Qoder RepoWiki 的对照
-
-| 官方 | 本 Skill |
-|---|---|
-| `/knowledge-plan` 生成 `wiki_plan.yaml` | Phase 2 自动生成同格式文件，可拷入 `.qoder/repowiki/` 回灌官方流程 |
-| `meta/catalog-plan.json` | 同格式产出 |
-| 内容页固定骨架 + 行号引用 | `references/page-template.md` 复刻并增强（新增性能考量/故障排查/附录章节与符号真实性规则） |
-| Knowledge Cards（`_module.yaml` + 5 卡） | Phase 4 复刻 |
-| （未提供）引用/符号真实性校验 | `verify_citations.py` + `verify_symbols.py` 双校验，实测可检出 LLM 写作中的幻觉符号 |
-| 增量更新（代码变更检测） | 不支持自动检测；用户指出变更范围后用「局部干预」重写受影响页 |
-| 团队云同步 | 用 git 提交 `.openrepowiki/` 替代 |
-
 ## 注意事项
 
 - 不修改目标仓库的任何源码；只写 `<out>/` 目录。
-- 官方产出的 `repowiki-metadata.json`（UUID 关系表）是 IDE 内部索引，本 Skill 用 `progress.json` + `README.md` 索引替代，不追求兼容。
+- 导航索引由 `progress.json` + 产出内 `README.md` 索引页提供，不依赖任何专有元数据文件。
 - 大仓库控制成本：优先保证核心模块页的深度，边缘目录可合并成单页。
