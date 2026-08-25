@@ -1,6 +1,6 @@
 ---
 name: open-repo-wiki
-description: Generate deep, structured repository wiki documentation. Use when the user asks to create/generate/update a repo wiki, organize repository documentation, or produce architecture docs for a codebase. Produces an overview, a catalog plan (spec), source-cited content pages, and per-module knowledge cards under .openrepowiki/.
+description: Generate deep, structured repository wiki documentation. Use when the user asks to create/generate/update a repo wiki, organize repository documentation, or produce architecture docs for a codebase. Produces an overview, a catalog plan (spec), source-cited content pages, and per-module knowledge cards under .openrepowiki/. 为代码仓库生成深度结构化 Wiki 文档。当用户要求创建/生成/更新仓库 wiki、整理仓库文档、为代码库生成架构文档时使用。产出项目概览、目录规划（Spec）、带行号级源码引用的内容页与模块知识卡，写入 .openrepowiki/ 目录。
 ---
 
 # Open Repo Wiki
