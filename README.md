@@ -38,7 +38,7 @@ Deep repository documentation — layered architecture views, module-level detai
 npx open-repo-wiki-skill
 ```
 
-The installer auto-detects your agent's skills directory (e.g. `~/.qoder/skills`, `~/.claude/skills`) and copies the skill there. Useful flags:
+The installer auto-detects your agent's skills directory (e.g. `~/.qoder/skills`, `~/.claude/skills`, `~/.codex/skills`) and copies the skill there. Useful flags:
 
 ```bash
 npx open-repo-wiki-skill --list           # show known skills locations

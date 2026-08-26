@@ -38,6 +38,7 @@ function knownLocations() {
   return [
     { agent: "Qoder", dir: path.join(home(), ".qoder", "skills") },
     { agent: "Claude Code", dir: path.join(home(), ".claude", "skills") },
+    { agent: "Codex CLI", dir: path.join(home(), ".codex", "skills") },
     { agent: "Generic (XDG)", dir: path.join(home(), ".config", "agents", "skills") },
   ];
 }

@@ -38,7 +38,7 @@
 npx open-repo-wiki-skill
 ```
 
-安装器会自动探测你机器上的 agent skills 目录（如 `~/.qoder/skills`、`~/.claude/skills`）并把 skill 复制进去。常用参数：
+安装器会自动探测你机器上的 agent skills 目录（如 `~/.qoder/skills`、`~/.claude/skills`、`~/.codex/skills`）并把 skill 复制进去。常用参数：
 
 ```bash
 npx open-repo-wiki-skill --list           # 列出已知 skills 目录

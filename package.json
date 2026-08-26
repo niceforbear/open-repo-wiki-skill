@@ -1,6 +1,6 @@
 {
   "name": "open-repo-wiki-skill",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Installer + payload for the open-repo-wiki Agent Skill: deep, structured wiki documentation for any Git repository, with line-number-level source citations and hallucination checks. open-repo-wiki 技能安装器：为任意 Git 仓库生成深度结构化 Wiki 文档，带行号级源码引用与双重防幻觉校验。",
   "keywords": [
     "agent-skill",
